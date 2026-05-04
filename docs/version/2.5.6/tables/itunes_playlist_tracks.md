@@ -1,0 +1,10 @@
+﻿# `itunes_playlist_tracks`
+
+iTunesプレイリストとiTunesトラックの対応を保持する外部ライブラリ取込テーブルである。
+
+| カラム | 型 | 必須 | ユニーク | 概要 |
+| --- | --- | --- | --- | --- |
+| `id` | `INTEGER` | 主キー | 〇 | 対応ID |
+| `playlist_id` | `INTEGER` | 任意 | × | iTunesプレイリストIDへの参照 |
+| `track_id` | `INTEGER` | 任意 | × | `itunes_library.id` への参照 |
+| `position` | `INTEGER` | 任意 | × | プレイリスト内の位置。デフォルト `0` |
