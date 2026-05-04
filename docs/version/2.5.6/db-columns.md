@@ -1,10 +1,10 @@
-# Mixxx DBカラム定義メモ
+﻿# Mixxx DBカラム定義メモ
 
 ## 前提
 
-- 対象バージョンは Mixxx 2.5.6 である。
-- スキーマバージョンは version 39 である。
-- テーブル一覧と全体構成は [db-structure.md](./db-structure.md) に記載する。
+- 対象バージョン: Mixxx 2.5.6
+- スキーマバージョン: version 39
+- テーブル一覧と全体構成: [db-structure.md](./db-structure.md)
 
 ## 主要テーブル
 

@@ -1,20 +1,20 @@
-# Mixxx DB構造メモ
+﻿# Mixxx DB構造メモ
 
 ## 前提
 
-- 対象バージョンは Mixxx 2.5.6 である。
-- DBファイルは `mixxxdb.sqlite` である。
-- ローカルの解析用ファイルはGit管理対象外である。
-- スキーマバージョンはログ上で version 39 まで適用されている。
-- upstream `main` の `res/schema.xml` では、version 39 相当の後続差分として `library.tuning_frequency_hz` が追加されている。
+- 対象バージョン: Mixxx 2.5.6
+- DBファイル: `mixxxdb.sqlite`
+- ローカルの解析用ファイル: Git管理対象外
+- スキーマバージョン: ログ上で version 39 まで適用済み
+- upstream `main` の `res/schema.xml`: version 39 相当の後続差分として `library.tuning_frequency_hz` を追加
 
 ## 全体構成
 
-Mixxx のDBは、ライブラリ本体、プレイリスト、クレート、キュー、外部ライブラリ取込、一部解析メタ情報をSQLiteで管理する構造である。
+Mixxx のDBは、ライブラリ本体、プレイリスト、クレート、キュー、外部ライブラリ取込、一部解析メタ情報をSQLiteで管理する構造
 
-解析データ本体のうち波形キャッシュはSQLite内に直接保存されず、設定ディレクトリ配下の `analysis/` に数値名のバイナリファイルとして保存される。SQLite側には `track_analysis` テーブルでメタ情報とチェックサムだけが保存される。
+解析データ本体のうち波形キャッシュはSQLite内に直接保存されず、設定ディレクトリ配下の `analysis/` に数値名のバイナリファイルとして保存 / SQLite側は `track_analysis` テーブルでメタ情報とチェックサムのみ保持
 
-詳細なカラム定義は [db-columns.md](./db-columns.md) に記載する。
+詳細なカラム定義: [db-columns.md](./db-columns.md)
 
 ## 主要テーブル
 
@@ -46,9 +46,9 @@ Mixxx のDBは、ライブラリ本体、プレイリスト、クレート、キ
 | `rhythmbox_playlists` | Rhythmboxプレイリスト |
 | `rhythmbox_playlist_tracks` | Rhythmboxプレイリスト内トラック |
 
-外部ライブラリ系テーブルは、Mixxx内部の `library` とは分離されている。インポート表示や外部ライブラリ参照のための中間領域として扱われる。
+外部ライブラリ系テーブルは、Mixxx内部の `library` とは分離 / インポート表示や外部ライブラリ参照のための中間領域
 
-ローカルDBでは Rekordbox / Serato 系テーブルは確認できない。
+ローカルDBでは Rekordbox / Serato 系テーブルは未確認
 
 ## 主な関連
 
@@ -65,7 +65,7 @@ erDiagram
 
 ## インデックス
 
-確認できる主なインデックスは以下である。
+確認できる主なインデックス
 
 | インデックス | 対象 |
 | --- | --- |
